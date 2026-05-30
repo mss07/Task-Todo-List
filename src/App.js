@@ -6,6 +6,7 @@ import { AddTodo } from "./MyComponents/AddTodo";
 import { About } from "./MyComponents/About";
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
 function App() {
   let initTodo;
   if (localStorage.getItem("todos") === null) {
@@ -15,25 +16,28 @@ function App() {
     initTodo = JSON.parse(localStorage.getItem("todos"));
   }
 
-
   const onDelete = (todo) => {
     console.log("I am ondelete of todo", todo);
-    // Deleting this way in react does not work
-    // let index = todos.indexOf(todo);
-    // todos.splice(index, 1);
-
     setTodos(todos.filter((e) => {
       return e !== todo;
     }));
-    console.log("deleted", todos)
-    localStorage.setItem("todos", JSON.stringify(todos));
   }
 
-  const addTodo = (title, desc) => {
-    console.log("I am adding this todo", title, desc)
+  const toggleTodo = (todo) => {
+    console.log("Toggling todo status for", todo);
+    setTodos(todos.map((e) => {
+      if (e.sno === todo.sno) {
+        return { ...e, completed: !e.completed };
+      }
+      return e;
+    }));
+  }
+
+  const addTodo = (title, desc, priority) => {
+    console.log("I am adding this todo", title, desc, priority)
     let sno;
     if (todos.length === 0) {
-      sno = 0;
+      sno = 1;
     }
     else {
       sno = todos[todos.length - 1].sno + 1;
@@ -42,6 +46,9 @@ function App() {
       sno: sno,
       title: title,
       desc: desc,
+      priority: priority || "Medium",
+      completed: false,
+      timestamp: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' })
     }
     setTodos([...todos, myTodo]);
     console.log(myTodo);
@@ -55,25 +62,22 @@ function App() {
   return ( 
     <> 
       <Router>
-        <Header /> 
+        <Header title="TaskFlow" searchBar={false} /> 
         <Routes>
-          {/* Use the element prop instead of render */}
           <Route path="/" element={
             <>
-              <AddTodo addTodo={addTodo} />
-              <Todos todos={todos} onDelete={onDelete} /> 
+              <div className="main-content-wrapper">
+                <AddTodo addTodo={addTodo} />
+                <Todos todos={todos} onDelete={onDelete} toggleTodo={toggleTodo} /> 
+              </div>
             </>
           } /> 
-  
-          {/* Use element for the About component */}
           <Route path="/about" element={<About />} />
-  
         </Routes> 
         <Footer />
       </Router>
     </>
   );
-  
 }
 
 export default App;
