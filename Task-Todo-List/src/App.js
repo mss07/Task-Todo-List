@@ -33,6 +33,16 @@ function App() {
     }));
   }
 
+  const editTodo = (sno, title, desc, priority) => {
+    console.log("Editing todo", sno, title, desc, priority);
+    setTodos(todos.map((e) => {
+      if (e.sno === sno) {
+        return { ...e, title: title, desc: desc, priority: priority };
+      }
+      return e;
+    }));
+  }
+
   const addTodo = (title, desc, priority) => {
     console.log("I am adding this todo", title, desc, priority)
     let sno;
@@ -68,7 +78,7 @@ function App() {
             <>
               <div className="main-content-wrapper">
                 <AddTodo addTodo={addTodo} />
-                <Todos todos={todos} onDelete={onDelete} toggleTodo={toggleTodo} /> 
+                <Todos todos={todos} onDelete={onDelete} toggleTodo={toggleTodo} editTodo={editTodo} /> 
               </div>
             </>
           } /> 

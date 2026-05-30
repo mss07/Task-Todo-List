@@ -19,7 +19,7 @@ const EmptyStateSvg = () => (
   </svg>
 );
 
-export const Todos = ({ todos, onDelete, toggleTodo }) => {
+export const Todos = ({ todos, onDelete, toggleTodo, editTodo }) => {
     const total = todos.length;
     const completed = todos.filter(t => t.completed).length;
     const progressPercent = total === 0 ? 0 : Math.round((completed / total) * 100);
@@ -66,7 +66,7 @@ export const Todos = ({ todos, onDelete, toggleTodo }) => {
                                 <span className="badge rounded-pill bg-dark border" style={{ borderColor: 'var(--glass-border)', fontSize: '0.65rem', padding: '0.2rem 0.5rem' }}>{activeTodos.length}</span>
                             </h6>
                             {activeTodos.map((todo) => (
-                                <TodoItem todo={todo} key={todo.sno} onDelete={onDelete} toggleTodo={toggleTodo} />
+                                <TodoItem todo={todo} key={todo.sno} onDelete={onDelete} toggleTodo={toggleTodo} editTodo={editTodo} />
                             ))}
                         </div>
                     )}
@@ -79,7 +79,7 @@ export const Todos = ({ todos, onDelete, toggleTodo }) => {
                                 <span className="badge rounded-pill bg-dark border" style={{ borderColor: 'var(--glass-border)', fontSize: '0.65rem', padding: '0.2rem 0.5rem' }}>{completedTodos.length}</span>
                             </h6>
                             {completedTodos.map((todo) => (
-                                <TodoItem todo={todo} key={todo.sno} onDelete={onDelete} toggleTodo={toggleTodo} />
+                                <TodoItem todo={todo} key={todo.sno} onDelete={onDelete} toggleTodo={toggleTodo} editTodo={editTodo} />
                             ))}
                         </div>
                     )}

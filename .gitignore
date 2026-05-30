@@ -1,23 +1,33 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
+# Dependencies (recursive - covers both root and subfolders)
+node_modules/
+**/node_modules/
+Task-Todo-List/node_modules/
 /.pnp
 .pnp.js
 
-# testing
-/coverage
+# React Production Builds
+build/
 
-# production
-/build
+# Playwright Test Outputs & Reports
+playwright-report/
+test-results/
+.last-run.json
 
-# misc
-.DS_Store
+# Environment Variables & Secrets
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+*.log
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
